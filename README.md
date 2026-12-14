@@ -41,7 +41,7 @@ Use the service **root** — GitHub appends `/v0.1/...` automatically. Do **not*
 | `io.github.BetterThanTomorrow/calva-backseat-driver` | socket\* | repo metadata only | 1.0.0 |
 | `io.github.microsoft/playwright-mcp` | stdio | npm `@playwright/mcp` (npx) | 0.0.1-seed |
 | `io.github.vercel/next-devtools-mcp` | stdio | npm `next-devtools-mcp` (npx) | 0.3.6 |
-| `io.github.SonarSource/sonarqube-mcp-server` | stdio | OCI `docker.io/mcp/sonarqube` (docker) | 1.7.0 |
+| `io.github.SonarSource/sonarqube-mcp-server` | stdio | OCI `docker.io/sonarsource/sonarqube-mcp` (docker) | 1.34.0 |
 | `io.github.upstash/context7` | stdio | npm `@upstash/context7-mcp` (npx) | 1.0.31 |
 | `io.npmjs/chrome-devtools-mcp` | stdio | npm `chrome-devtools-mcp` (npx) | 1.0.0 |
 | `si.petrol/airesource` | streamable-http (remote) | `https://mcp.petrol.si/mcp` | 1.0.0 |
