@@ -41,7 +41,7 @@ Use the service **root** — GitHub appends `/v0.1/...` automatically. Do **not*
 | `io.github.BetterThanTomorrow/calva-backseat-driver` | socket\* | repo metadata only | 1.0.0 |
 | `io.github.microsoft/playwright-mcp` | stdio | npm `@playwright/mcp` (npx) | 0.0.1-seed |
 | `io.github.vercel/next-devtools-mcp` | stdio | npm `next-devtools-mcp` (npx) | 0.3.6 |
-| `io.github.SonarSource/sonarqube-mcp-server` | stdio | OCI `docker.io/mcp/sonarqube` (docker) | 1.7.0 |
+| `io.github.SonarSource/sonarqube-mcp-server` | stdio | OCI `docker.io/sonarsource/sonarqube-mcp` (docker) | 1.34.0 |
 | `io.github.upstash/context7` | stdio | npm `@upstash/context7-mcp` (npx) | 1.0.31 |
 | `io.npmjs/chrome-devtools-mcp` | stdio | npm `chrome-devtools-mcp` (npx) | 1.0.0 |
 | `si.petrol/airesource` | streamable-http (remote) | `https://mcp.petrol.si/mcp` | 1.0.0 |
@@ -60,6 +60,7 @@ Use the service **root** — GitHub appends `/v0.1/...` automatically. Do **not*
 ## Notes
 
 - **`listed` ≠ auto-running.** Appearing in the registry means a server is *allowed and installable*; each developer still needs the relevant runtime (docker/podman, npx/Node, Babashka) and any required secrets (e.g. `ES_API_KEY`, `DATABASE_URI`, `SONARQUBE_TOKEN`) on their machine to actually run it.
+- **SonarQube MCP is for on-premises SonarQube Server only.** Configure `SONARQUBE_URL` with your server's base URL and supply your SonarQube user token locally as `SONARQUBE_TOKEN`. Both are required; do not store the token in the registry.
 - \* `calva-backseat-driver` connects over a TCP socket (`localhost:1664`). The MCP registry spec has no native socket transport type; this entry carries name/metadata only — configure the socket connection in your local `mcp.json`.
 - `com.petrol/gdm-mcp` is internal; the `internal` registryType signals it is not downloadable from a public registry.
 - Servers pass their required secrets as environment variables at runtime (they are marked `isSecret: true` in `registry.json` and are not stored in the registry).

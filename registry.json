@@ -237,8 +237,8 @@
         "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
         "name": "io.github.SonarSource/sonarqube-mcp-server",
         "title": "SonarQube MCP Server",
-        "description": "SonarQube MCP server for code quality, security analysis, and technical debt management",
-        "version": "1.7.0",
+        "description": "MCP server for code quality, security analysis, and technical debt management on self-hosted SonarQube Server",
+        "version": "1.34.0",
         "repository": {
           "url": "https://github.com/SonarSource/sonarqube-mcp-server",
           "source": "github"
@@ -246,26 +246,38 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "docker.io/mcp/sonarqube",
-            "version": "1.7.0",
+            "identifier": "docker.io/sonarsource/sonarqube-mcp",
+            "version": "1.34.0.5518",
             "transport": { "type": "stdio" },
             "runtimeHint": "docker",
+            "runtimeArguments": [
+              { "type": "named", "name": "--init" },
+              { "type": "named", "name": "--pull", "value": "always" },
+              { "type": "named", "name": "-i" },
+              { "type": "named", "name": "--rm" },
+              {
+                "type": "named",
+                "name": "-e",
+                "value": "SONARQUBE_TOKEN",
+                "isRepeated": true
+              },
+              {
+                "type": "named",
+                "name": "-e",
+                "value": "SONARQUBE_URL",
+                "isRepeated": true
+              }
+            ],
             "environmentVariables": [
               {
                 "name": "SONARQUBE_TOKEN",
-                "description": "SonarQube authentication token",
+                "description": "SonarQube user token",
                 "isRequired": true,
                 "isSecret": true
               },
               {
-                "name": "SONARQUBE_ORG",
-                "description": "SonarQube organization key",
-                "isRequired": true,
-                "isSecret": false
-              },
-              {
                 "name": "SONARQUBE_URL",
-                "description": "SonarQube server URL",
+                "description": "Base URL of your on-premises SonarQube Server",
                 "isRequired": true,
                 "isSecret": false
               }
@@ -278,7 +290,7 @@
           "status": "active",
           "statusChangedAt": "2026-06-12T00:00:00Z",
           "publishedAt": "2026-06-12T00:00:00Z",
-          "updatedAt": "2026-06-12T00:00:00Z",
+          "updatedAt": "2026-12-15T00:00:00Z",
           "isLatest": true
         }
       }
