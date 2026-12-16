@@ -531,9 +531,33 @@
           "isLatest": true
         }
       }
+    },
+    {
+      "server": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "koel-mcp",
+        "title": "Petrol KOEL MCP server",
+        "description": "Petrol MCP for creating heating fuel orders",
+        "version": "1.0",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://ai1-dev.petrol.si/heating-fuels-service-mcp/mcp"
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "statusChangedAt": "2026-12-16T00:00:00Z",
+          "publishedAt": "2026-12-16T00:00:00Z",
+          "updatedAt": "2026-12-16T00:00:00Z",
+          "isLatest": true
+        }
+      }
     }
   ],
   "metadata": {
-    "count": 15
+    "count": 16
   }
 }
