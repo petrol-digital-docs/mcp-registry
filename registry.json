@@ -535,7 +535,7 @@
     {
       "server": {
         "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-        "name": "koel-mcp",
+        "name": "com.petrol/koel-mcp",
         "title": "Petrol KOEL MCP server",
         "description": "Petrol MCP for creating heating fuel orders",
         "version": "1.0",
